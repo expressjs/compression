@@ -67,6 +67,20 @@ describe('compression()', function () {
       .expect(200, 'hello, world', done)
   })
 
+  it('should compress if content-encoding is identity in another case', function (done) {
+    var server = createServer({ threshold: 0 }, function (req, res) {
+      res.setHeader('Content-Type', 'text/plain')
+      res.setHeader('Content-Encoding', 'Identity')
+      res.end('hello, world')
+    })
+
+    request(server)
+      .get('/')
+      .set('Accept-Encoding', 'gzip')
+      .expect('Content-Encoding', 'gzip')
+      .expect(200, 'hello, world', done)
+  })
+
   it('should set Vary', function (done) {
     var server = createServer({ threshold: 0 }, function (req, res) {
       res.setHeader('Content-Type', 'text/plain')
@@ -1030,6 +1044,19 @@ describe('compression()', function () {
         .set('Accept-Encoding', '')
         .expect('Content-Encoding', 'br')
         .expect(200, done)
+    })
+
+    it('should compress when enforceEncoding is gzip in another case', function (done) {
+      var server = createServer({ threshold: 0, enforceEncoding: 'GZIP' }, function (req, res) {
+        res.setHeader('Content-Type', 'text/plain')
+        res.end('hello, world')
+      })
+
+      request(server)
+        .get('/')
+        .set('Accept-Encoding', '')
+        .expect('Content-Encoding', 'gzip')
+        .expect(200, 'hello, world', done)
     })
 
     it('should not compress when enforceEncoding is unknown', function (done) {
