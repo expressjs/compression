@@ -73,6 +73,9 @@ function compression (options) {
   var filter = opts.filter || shouldCompress
   var threshold = bytes.parse(opts.threshold)
   var enforceEncoding = opts.enforceEncoding || 'identity'
+  if (typeof enforceEncoding === 'string') {
+    enforceEncoding = enforceEncoding.toLowerCase()
+  }
 
   if (threshold == null) {
     threshold = 1024
@@ -196,7 +199,7 @@ function compression (options) {
       var encoding = res.getHeader('Content-Encoding') || 'identity'
 
       // already encoded
-      if (encoding !== 'identity') {
+      if (String(encoding).trim().toLowerCase() !== 'identity') {
         nocompress('already encoded')
         return
       }
