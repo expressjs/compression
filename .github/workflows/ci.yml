@@ -131,36 +131,42 @@ jobs:
 
         - name: Node.js 12.x
           node-version: "12"
-          npm-i: "supertest@6.1.6"
+          npm-i: mocha@9.2.2 supertest@6.1.6
 
         - name: Node.js 13.x
           node-version: "13"
-          npm-i: "supertest@6.1.6"
+          npm-i: mocha@9.2.2 supertest@6.1.6
 
         - name: Node.js 14.x
           node-version: "14"
+          npm-i: mocha@10.8.2
 
         - name: Node.js 15.x
           node-version: "15"
-          npm-i: "supertest@6.1.6"
+          npm-i: mocha@10.8.2 supertest@6.1.6
 
         - name: Node.js 16.x
           node-version: "16"
+          npm-i: mocha@10.8.2
 
         - name: Node.js 17.x
           node-version: "17"
+          npm-i: mocha@10.8.2
 
         - name: Node.js 18.x
           node-version: "18"
+          npm-i: mocha@11.8.0
 
         - name: Node.js 19.x
           node-version: "19"
+          npm-i: mocha@10.8.2
 
         - name: Node.js 20.x
           node-version: "20"
 
         - name: Node.js 21.x
           node-version: "21"
+          npm-i: mocha@11.8.0
 
         - name: Node.js 22.x
           node-version: "22"
@@ -319,36 +325,42 @@ jobs:
 
         - name: Node.js 12.x
           node-version: "12"
-          npm-i: "supertest@6.1.6"
+          npm-i: mocha@9.2.2 supertest@6.1.6
 
         - name: Node.js 13.x
           node-version: "13"
-          npm-i: "supertest@6.1.6"
+          npm-i: mocha@9.2.2 supertest@6.1.6
 
         - name: Node.js 14.x
           node-version: "14"
+          npm-i: mocha@10.8.2
 
         - name: Node.js 15.x
           node-version: "15"
-          npm-i: "supertest@6.1.6"
+          npm-i: mocha@10.8.2 supertest@6.1.6
 
         - name: Node.js 16.x
           node-version: "16"
+          npm-i: mocha@10.8.2
 
         - name: Node.js 17.x
           node-version: "17"
+          npm-i: mocha@10.8.2
 
         - name: Node.js 18.x
           node-version: "18"
+          npm-i: mocha@11.8.0
 
         - name: Node.js 19.x
           node-version: "19"
+          npm-i: mocha@10.8.2
 
         - name: Node.js 20.x
           node-version: "20"
 
         - name: Node.js 21.x
           node-version: "21"
+          npm-i: mocha@11.8.0
 
         - name: Node.js 22.x
           node-version: "22"
@@ -419,21 +431,25 @@ jobs:
         - name: Node.js 16.x
           os: macos-latest
           node-version: "16"
+          npm-i: mocha@10.8.2
           experimental: true
 
         - name: Node.js 17.x
           os: macos-latest
           node-version: "17"
+          npm-i: mocha@10.8.2
           experimental: true
 
         - name: Node.js 18.x
           os: macos-latest
           node-version: "18"
+          npm-i: mocha@11.8.0
           experimental: true
 
         - name: Node.js 19.x
           os: macos-latest
           node-version: "19"
+          npm-i: mocha@10.8.2
           experimental: true
 
         - name: Node.js 20.x
@@ -444,6 +460,7 @@ jobs:
         - name: Node.js 21.x
           os: macos-latest
           node-version: "21"
+          npm-i: mocha@11.8.0
           experimental: true
 
         - name: Node.js 22.x
