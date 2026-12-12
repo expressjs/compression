@@ -245,11 +245,12 @@ jobs:
         fi
 
     - name: Upload code coverage
-      if: steps.list_env.outputs.nyc != ''
+      if: matrix.node-version == 24
       uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
       with:
-        name: coverage-node-${{ matrix.node-version }}
+        name: coverage
         path: ./coverage/lcov.info
+        if-no-files-found: error
         retention-days: 1
 
   coverage:
@@ -261,19 +262,10 @@ jobs:
     steps:
     - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
 
-    - name: Install lcov
-      shell: bash
-      run: sudo apt-get -y install lcov
-
-    - name: Collect coverage reports
+    - name: Download coverage artifact
       uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
       with:
-        path: ./coverage
-        pattern: coverage-node-*
-
-    - name: Merge coverage reports
-      shell: bash
-      run: find ./coverage -name lcov.info -exec printf '-a %q\n' {} \; | xargs lcov -o ./lcov.info
+        name: coverage
 
     - name: Upload coverage report
       uses: coverallsapp/github-action@5cbfd81b66ca5d10c19b062c04de0199c215fb6e # v2.3.7
