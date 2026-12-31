@@ -207,6 +207,16 @@ function compression (options) {
         return
       }
 
+      // responses that must not carry a body (1xx, 204 and 304) must not
+      // gain a Content-Encoding or lose their Content-Length; a 304 may
+      // legitimately carry the Content-Length of the selected representation
+      if ((res.statusCode >= 100 && res.statusCode < 200) ||
+        res.statusCode === 204 ||
+        res.statusCode === 304) {
+        nocompress('no body status')
+        return
+      }
+
       // compression method
       var negotiator = new Negotiator(req)
       var method = negotiator.encoding(SUPPORTED_ENCODING, PREFERRED_ENCODING)

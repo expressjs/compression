@@ -40,6 +40,36 @@ describe('compression()', function () {
       .expect(200, done)
   })
 
+  it('should skip 304 responses', function (done) {
+    var server = createServer({ threshold: 0 }, function (req, res) {
+      res.statusCode = 304
+      res.setHeader('Content-Type', 'text/plain')
+      res.setHeader('Content-Length', '12345')
+      res.end()
+    })
+
+    request(server)
+      .get('/')
+      .set('Accept-Encoding', 'gzip')
+      .expect(shouldNotHaveHeader('Content-Encoding'))
+      .expect('Content-Length', '12345')
+      .expect(304, done)
+  })
+
+  it('should skip 204 responses', function (done) {
+    var server = createServer({ threshold: 0 }, function (req, res) {
+      res.statusCode = 204
+      res.setHeader('Content-Type', 'text/plain')
+      res.end()
+    })
+
+    request(server)
+      .get('/')
+      .set('Accept-Encoding', 'gzip')
+      .expect(shouldNotHaveHeader('Content-Encoding'))
+      .expect(204, done)
+  })
+
   it('should skip unknown accept-encoding', function (done) {
     var server = createServer({ threshold: 0 }, function (req, res) {
       res.setHeader('Content-Type', 'text/plain')
